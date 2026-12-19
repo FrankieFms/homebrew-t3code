@@ -47,7 +47,9 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
   - animate only `transform`, `translate` or `opacity`,
   - keep bubble images as WebP at quality 90, the smallest size without banding.
 - **Stay under 50,000 characters of CSS per theme.** The build stops if a theme
-  goes over. The embedded images take most of that budget.
+  goes over. The embedded images take most of that budget. T3 Code allows
+  100,000 since v0.1.11, but the build keeps the old limit so the themes still
+  install on older versions.
 - **Theme CSS cannot load files.** `url()` only takes `data:` URLs. No
   `@import`, no `image-set()`.
 - **License.** The bubbles are translated from HBC's `bubbles.c` and the art

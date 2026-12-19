@@ -98,6 +98,6 @@ The download links in the README always point to the latest release.
 ## Limits
 
 - Color values must be hex (`#rgb` or `#rrggbb`).
-- The `css` field holds at most 50,000 characters. The build script stops if a theme is longer.
+- Keep the `css` field under 50,000 characters. The build script stops if a theme is longer. T3 Code allows 100,000 since v0.1.11, but older versions stop at 50,000.
 - CSS `url()` accepts only `data:` URLs, so the backgrounds and bubbles are embedded.
 - CSS cannot reach the terminal text, the file tree or diff internals. Those use the color roles.
