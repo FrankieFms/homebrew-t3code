@@ -452,6 +452,16 @@ body *:has([data-workspace-area="conversation"]),
 
 ::-webkit-scrollbar-thumb,
 [data-slot="scroll-area-thumb"] {
-  background-color: var(--hbc-accent) !important;
+  /* The accent, dimmed to the same level in every color, so the scrollbar is
+     not the brightest thing on the page. Full accent on hover and drag. */
+  background-color: oklch(from var(--hbc-accent) 0.52 calc(c * 0.6) h) !important;
   border-radius: 999px;
+}
+
+/* Written out in full: a scrollbar does not change on hover through :is(). */
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active,
+[data-slot="scroll-area-thumb"]:hover,
+[data-slot="scroll-area-thumb"]:active {
+  background-color: var(--hbc-accent) !important;
 }
