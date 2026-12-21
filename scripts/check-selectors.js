@@ -27,6 +27,7 @@
     ["Non-stable", "Dialog footer", '[data-slot="dialog-popup"] [data-slot="dialog-footer"]', "A dialog with buttons at the bottom, such as Custom snooze"],
     ["Non-stable", "Text input frame", 'span > [data-slot="input"]', "Settings open on a page with a text field"],
     ["Non-stable", "Select list frame", '[data-slot="select-popup"] > :has(> [data-slot="select-list"])', "A select box open, such as Settings, General, Thread notifications"],
+    ["Non-stable", "Delete button", '[data-slot="button"][class*="destructive"]', "A confirmation open"],
     // On T3 Code's stable list: these should always be found in their state.
     ["Stable", "Sidebar", '[data-slot="sidebar-inner"]', "Sidebar open"],
     ["Stable", "Thread row", "[data-thread-item]", "Any thread in the sidebar"],
