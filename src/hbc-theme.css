@@ -327,6 +327,13 @@ body *:has([data-workspace-area="conversation"]),
   }
 }
 
+/* Terminal drawer: an accent line along its top edge. Only the color is set,
+   because the same element in the right panel has no border. The terminal
+   itself is a canvas that takes its colors from the palette. */
+.dark [data-thread-terminal-drawer] {
+  border-color: color-mix(in srgb, var(--hbc-accent) 45%, #000) !important;
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
