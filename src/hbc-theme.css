@@ -346,10 +346,19 @@ body *:has([data-workspace-area="conversation"]),
   background: linear-gradient(180deg, #000, var(--hbc-p2)) !important;
 }
 
-/* Select boxes behave like the buttons: the steel-blue bar on hover, keyboard
+/* Select boxes: a black bar at rest, and the steel-blue bar on hover, keyboard
    focus, or while their list is open. */
 .dark [data-slot="select-trigger"] {
   border-radius: var(--hbc-bar-radius) !important;
+}
+
+/* Only in Settings, dialogs and popovers: elsewhere, such as under the chat
+   box, select boxes are plain text and a bar would be too loud. A box with an
+   invalid value keeps T3 Code's red edge. */
+.dark :is([data-settings-page-scroll], [data-slot="dialog-popup"], [data-slot="popover-popup"]) [data-slot="select-trigger"]:not([aria-invalid="true"]) {
+  background: var(--hbc-bar) border-box !important;
+  border-color: transparent !important;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline) !important;
 }
 
 .dark [data-slot="select-trigger"]:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) {
