@@ -203,12 +203,14 @@ body *:has([data-workspace-area="conversation"]),
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.65);
 }
 
-/* Buttons: HBC's rounded rectangles, turning steel-blue on hover or focus. */
-.dark [data-slot="button"] {
+/* Buttons: HBC's rounded rectangles, turning steel-blue on hover or focus.
+   alert-dialog-close is the Cancel button of a confirmation. It is not on
+   T3 Code's stable list; without it Cancel keeps T3 Code's hover. */
+.dark :is([data-slot="button"], [data-slot="alert-dialog-close"]) {
   border-radius: var(--hbc-bar-radius) !important;
 }
 
-.dark [data-slot="button"]:is(:not(:disabled):hover, :focus-visible) {
+.dark :is([data-slot="button"], [data-slot="alert-dialog-close"]):is(:not(:disabled):hover, :focus-visible) {
   /* The plain HBC bar: labels sit mid-bar, where it is already dark enough.
      The darkened version made short buttons look murky. border-box stops
      the gradient tiling into the button's see-through 1px border, which drew
@@ -277,8 +279,10 @@ body *:has([data-workspace-area="conversation"]),
    menus. The panel is opaque, so T3 Code's blur behind it is dropped. The
    image and HTML viewers are dialogs too, but draw no frame of their own.
    They hold their title (an h2) directly, where framed dialogs keep it in a
-   header, so that is how they are left out. */
-.dark [data-slot="dialog-popup"]:not(:has(> h2)) {
+   header, so that is how they are left out. Confirmations, such as deleting
+   a thread, are alert-dialog-popup, which is not on T3 Code's stable list; if
+   it changes they go back to T3 Code's look. */
+.dark :is([data-slot="dialog-popup"]:not(:has(> h2)), [data-slot="alert-dialog-popup"]) {
   background: var(--hbc-panel) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -286,7 +290,7 @@ body *:has([data-workspace-area="conversation"]),
 
 /* In a narrow window dialogs fill the width as sheets, without a frame. */
 @media (min-width: 640px) {
-  .dark [data-slot="dialog-popup"]:not(:has(> h2)) {
+  .dark :is([data-slot="dialog-popup"]:not(:has(> h2)), [data-slot="alert-dialog-popup"]) {
     border: 3px solid #000 !important;
     border-radius: var(--hbc-panel-radius) !important;
   }
@@ -294,9 +298,10 @@ body *:has([data-workspace-area="conversation"]),
 
 /* The button row at the bottom of a dialog has its own tinted block, which
    covers the end of the panel gradient and is rounder than the frame. Clear it
-   so the panel shows through. The footer is not on T3 Code's stable selector
+   so the panel shows through. The footers are not on T3 Code's stable selector
    list; without this rule the tinted block comes back. */
-.dark [data-slot="dialog-popup"]:not(:has(> h2)) [data-slot="dialog-footer"] {
+.dark [data-slot="dialog-popup"]:not(:has(> h2)) [data-slot="dialog-footer"],
+.dark [data-slot="alert-dialog-footer"] {
   background: transparent !important;
 }
 
