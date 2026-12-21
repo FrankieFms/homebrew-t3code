@@ -27,6 +27,7 @@
     ["Non-stable", "Dialog footer", '[data-slot="dialog-popup"] [data-slot="dialog-footer"]', "A dialog with buttons at the bottom, such as Custom snooze"],
     ["Non-stable", "Text input frame", 'span > [data-slot="input"]', "Settings open on a page with a text field"],
     ["Non-stable", "Select list frame", '[data-slot="select-popup"] > :has(> [data-slot="select-list"])', "A select box open, such as Settings, General, Thread notifications"],
+    ["Non-stable", "Checklist select box", '[data-slot="menu-trigger"]:has(> .lucide-chevron-down)', "Settings open on General (Navigation entries)"],
     ["Non-stable", "Confirmation", '[data-slot="alert-dialog-popup"]', "A confirmation open, such as Delete on a thread (then Cancel)"],
     ["Non-stable", "Confirmation footer", '[data-slot="alert-dialog-footer"]', "A confirmation open"],
     ["Non-stable", "Confirmation Cancel", '[data-slot="alert-dialog-close"]', "A confirmation open"],
