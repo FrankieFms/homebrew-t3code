@@ -232,6 +232,14 @@ body *:has([data-workspace-area="conversation"]),
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
 
+/* T3 Code colors a button's icon apart from its label, and the grey it uses
+   fades into the bar. The icons are white like the label. Logos and project
+   icons are not lucide icons, so they keep their own colors. The lucide
+   class is not on T3 Code's stable list; without it icons stay grey. */
+.dark :is([data-slot="button"], [data-slot="alert-dialog-close"]):is(:not(:disabled):hover, :focus-visible) svg.lucide {
+  color: #fff !important;
+}
+
 /* Delete buttons that are only outlined or text have no red of their own to
    blend, so they get it here. The class name is not on T3 Code's stable
    list; without this rule these buttons turn steel-blue like the others. */
