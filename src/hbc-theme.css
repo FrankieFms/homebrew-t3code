@@ -334,6 +334,15 @@ body *:has([data-workspace-area="conversation"]),
   border-color: color-mix(in srgb, var(--hbc-accent) 45%, #000) !important;
 }
 
+/* Settings page: the water shows behind the settings, under the sidebar's
+   glass and a dark layer that keep muted text readable in every color. */
+.dark [data-settings-page-scroll] {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)),
+    linear-gradient(var(--hbc-glass), var(--hbc-glass)),
+    var(--hbc-backdrop) !important;
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
