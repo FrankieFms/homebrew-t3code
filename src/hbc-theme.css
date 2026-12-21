@@ -245,6 +245,27 @@ body *:has([data-workspace-area="conversation"]),
   border-radius: var(--hbc-panel-radius) !important;
 }
 
+/* ---------- Dialogs and controls ---------- */
+
+/* Dialogs, including the window Settings opens in, are the same HBC panel as
+   menus. The panel is opaque, so T3 Code's blur behind it is dropped. The
+   image and HTML viewers are dialogs too, but draw no frame of their own.
+   They hold their title (an h2) directly, where framed dialogs keep it in a
+   header, so that is how they are left out. */
+.dark [data-slot="dialog-popup"]:not(:has(> h2)) {
+  background: var(--hbc-panel) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* In a narrow window dialogs fill the width as sheets, without a frame. */
+@media (min-width: 640px) {
+  .dark [data-slot="dialog-popup"]:not(:has(> h2)) {
+    border: 3px solid #000 !important;
+    border-radius: var(--hbc-panel-radius) !important;
+  }
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {

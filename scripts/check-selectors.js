@@ -23,6 +23,7 @@
     ["Non-stable", "Chat box banner", "[data-composer-banner-stack]", "A banner above the chat box"],
     ["Non-stable", "Question prompt", "[data-pending-user-input-toggle]", "A question prompt above the chat box"],
     ["Non-stable", "Compact chip", '[data-chat-composer-form] button[aria-label^="Compact "]', "A thread with the Compact chip shown"],
+    ["Non-stable", "Frameless viewer title", '[data-slot="dialog-popup"] > h2', "An image from a chat opened full size"],
     // On T3 Code's stable list: these should always be found in their state.
     ["Stable", "Sidebar", '[data-slot="sidebar-inner"]', "Sidebar open"],
     ["Stable", "Thread row", "[data-thread-item]", "Any thread in the sidebar"],
