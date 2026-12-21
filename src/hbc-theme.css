@@ -50,6 +50,16 @@ body *:has([data-workspace-area="conversation"]),
   background-image: none !important;
 }
 
+/* On Windows T3 Code keeps 6px clear along the right edge of the window. The
+   water showed through it as a bright strip beside the right panel and the
+   Issues and Pull requests pages. The window's own resize border sits outside
+   the page, so the space is not needed to grab the edge. This is one of
+   T3 Code's own variables, not on its stable list; if it is renamed the strip
+   comes back. */
+:root {
+  --desktop-window-right-resize-inset: 0px !important;
+}
+
 /* ---------- Sidebar: see-through glass panel ---------- */
 
 /* One glass layer only: stacking it on both slots made the sidebar a flat
