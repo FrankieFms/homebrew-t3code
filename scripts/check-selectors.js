@@ -24,6 +24,7 @@
     ["Non-stable", "Question prompt", "[data-pending-user-input-toggle]", "A question prompt above the chat box"],
     ["Non-stable", "Compact chip", '[data-chat-composer-form] button[aria-label^="Compact "]', "A thread with the Compact chip shown"],
     ["Non-stable", "Frameless viewer title", '[data-slot="dialog-popup"] > h2', "An image from a chat opened full size"],
+    ["Non-stable", "Dialog footer", '[data-slot="dialog-popup"] [data-slot="dialog-footer"]', "A dialog with buttons at the bottom, such as Custom snooze"],
     ["Non-stable", "Text input frame", 'span > [data-slot="input"]', "Settings open on a page with a text field"],
     ["Non-stable", "Select list frame", '[data-slot="select-popup"] > :has(> [data-slot="select-list"])', "A select box open, such as Settings, General, Thread notifications"],
     // On T3 Code's stable list: these should always be found in their state.

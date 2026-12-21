@@ -266,6 +266,14 @@ body *:has([data-workspace-area="conversation"]),
   }
 }
 
+/* The button row at the bottom of a dialog has its own tinted block, which
+   covers the end of the panel gradient and is rounder than the frame. Clear it
+   so the panel shows through. The footer is not on T3 Code's stable selector
+   list; without this rule the tinted block comes back. */
+.dark [data-slot="dialog-popup"]:not(:has(> h2)) [data-slot="dialog-footer"] {
+  background: transparent !important;
+}
+
 /* Tooltips and the cards that open on hover are small HBC panels, without
    T3 Code's blur. */
 .dark [data-slot="tooltip-popup"] {
