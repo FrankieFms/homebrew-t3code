@@ -276,6 +276,22 @@ body *:has([data-workspace-area="conversation"]),
   border-radius: var(--hbc-bar-radius) !important;
 }
 
+/* Text inputs. The stable selector is the bare field, so the visible frame is
+   reached as the span around it. Corners match the buttons, and in dialogs
+   and Settings the field is a dark well cut into the panel. Search boxes with
+   an icon draw their frame elsewhere and keep T3 Code's look. */
+.dark [data-slot="input"] {
+  caret-color: var(--hbc-accent);
+}
+
+.dark span:has(> [data-slot="input"]) {
+  border-radius: var(--hbc-bar-radius) !important;
+}
+
+.dark [data-slot="dialog-popup"] span:has(> [data-slot="input"]) {
+  background: linear-gradient(180deg, #000, var(--hbc-p2)) !important;
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
