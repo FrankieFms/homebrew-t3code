@@ -292,6 +292,24 @@ body *:has([data-workspace-area="conversation"]),
   background: linear-gradient(180deg, #000, var(--hbc-p2)) !important;
 }
 
+/* Select boxes behave like the buttons: the steel-blue bar on hover, keyboard
+   focus, or while their list is open. */
+.dark [data-slot="select-trigger"] {
+  border-radius: var(--hbc-bar-radius) !important;
+}
+
+.dark [data-slot="select-trigger"]:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--hbc-bar-focus-text) border-box !important;
+  border-color: transparent !important;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline), var(--hbc-bar-shadow) !important;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+.dark [data-slot="select-trigger"]:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]),
+.dark [data-slot="select-trigger"]:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) :is(span, svg.lucide) {
+  color: #fff !important;
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
