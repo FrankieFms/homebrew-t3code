@@ -6,8 +6,10 @@ What it does
     - Tints the three bubble images (assets/source/bubbles/bubble1..3.png)
       for each entry in BUBBLE_TINTS and saves them as
       assets/generated/bubbles/<theme>-<n>.webp.
+    - Makes the Pirate theme's skull bubbles from assets/source/pirate/skull.png.
     The source art comes from The Homebrew Channel (fail0verflow/hbc,
-    GPL-2.0-or-later). Never edit assets/source/; change the settings here.
+    GPL-2.0-or-later), except the skull, which comes from The Pirate Channel,
+    a fan-made forwarder. Never edit assets/source/; change the settings here.
 
 When to run it
     Only when the source art, VARIATIONS or BUBBLE_TINTS change. Its output
@@ -90,6 +92,26 @@ def tint_bubble(image: Image.Image, hue: float, saturation: float) -> Image.Imag
     return tinted
 
 
+# The Pirate theme swaps most bubbles for the skulls of The Pirate Channel, a
+# fan-made Homebrew Channel forwarder. It uses the grey water.
+SKULL_SOURCE = ASSETS / "source" / "pirate" / "skull.png"
+
+# The skull's lines are pure white, much brighter than a bubble. These are the
+# opacities of bubble 1 and bubble 2; bubble 3 is a plain grey bubble.
+SKULL_OPACITY = (0.34, 0.18)
+
+
+def pirate_bubbles() -> list[Image.Image]:
+    skull = Image.open(SKULL_SOURCE).convert("RGBA").getchannel("A")
+    bubbles = []
+    for opacity in SKULL_OPACITY:
+        bubble = Image.new("RGBA", skull.size, "white")
+        bubble.putalpha(skull.point(lambda a: round(a * opacity)))
+        bubbles.append(bubble)
+    plain = Image.open(BUBBLE_SOURCE / "bubble2.png").convert("RGBA")
+    return [*bubbles, tint_bubble(plain, *BUBBLE_TINTS["grey"])]
+
+
 def main() -> None:
     source = Image.open(SOURCE).convert("RGB")
     for name, settings in VARIATIONS.items():
@@ -104,6 +126,9 @@ def main() -> None:
             output = BUBBLE_OUTPUT / f"{theme}-{n}.webp"
             bubble.save(output, "WEBP", quality=BUBBLE_QUALITY, method=6)
         print(f"Wrote bubbles/{theme}-1..3.webp.")
+    for n, bubble in enumerate(pirate_bubbles(), 1):
+        bubble.save(BUBBLE_OUTPUT / f"pirate-{n}.webp", "WEBP", quality=BUBBLE_QUALITY, method=6)
+    print("Wrote bubbles/pirate-1..3.webp.")
 
 
 if __name__ == "__main__":

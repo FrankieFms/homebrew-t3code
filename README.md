@@ -36,7 +36,7 @@ Each color has its own recolored water, tinted bubbles and matching accent.
 | <img src="assets/previews/homebrew-red.png" alt="Red theme preview"><br>**Red**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-red.json) | <img src="assets/previews/homebrew-orange.png" alt="Orange theme preview"><br>**Orange**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-orange.json) | <img src="assets/previews/homebrew-gold.png" alt="Gold theme preview"><br>**Gold**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-gold.json) |
 | <img src="assets/previews/homebrew-yellow.png" alt="Yellow theme preview"><br>**Yellow**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-yellow.json) | <img src="assets/previews/homebrew-green.png" alt="Green theme preview"><br>**Green**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-green.json) | <img src="assets/previews/homebrew-teal.png" alt="Teal theme preview"><br>**Teal**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-teal.json) |
 | <img src="assets/previews/homebrew-indigo.png" alt="Indigo theme preview"><br>**Indigo**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-indigo.json) | <img src="assets/previews/homebrew-purple.png" alt="Purple theme preview"><br>**Purple**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-purple.json) | <img src="assets/previews/homebrew-magenta.png" alt="Magenta theme preview"><br>**Magenta**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-magenta.json) |
-| <img src="assets/previews/homebrew-grey.png" alt="Grey theme preview"><br>**Grey**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-grey.json) |  |  |
+| <img src="assets/previews/homebrew-grey.png" alt="Grey theme preview"><br>**Grey**<br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-grey.json) | <img src="assets/previews/homebrew-pirate.png" alt="Pirate theme preview"><br>**Pirate**<br><sub>Skulls for bubbles</sub><br>[Download](https://github.com/FrankieFms/homebrew-t3code/releases/latest/download/homebrew-channel-pirate.json) |  |
 
 <details>
 <summary>Install from a terminal</summary>
@@ -92,6 +92,10 @@ images come from The Homebrew Channel's source code at
 [fail0verflow/hbc](https://github.com/fail0verflow/hbc). Both are released under the GNU
 General Public License, version 2 or later. They have been changed for this theme: the
 images are recolored and converted to WebP, and the animation is adapted to run as CSS.
+
+The Pirate theme is based on The Pirate Channel, a fan-made forwarder for The Homebrew
+Channel. The skull image comes from that forwarder, whose author we could not identify. If
+it is yours, use the contact details below and it will be credited or removed.
 
 Because it builds on that code, this theme is also released under the
 [GNU General Public License, version 2 or later](LICENSE).

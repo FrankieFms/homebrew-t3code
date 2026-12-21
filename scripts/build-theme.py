@@ -166,6 +166,23 @@ def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
     }
 
 
+def pirate() -> dict:
+    """The Pirate Channel, a black Homebrew Channel forwarder with skulls for
+    bubbles. It is the grey variation, water included, with its own bubbles and
+    a neutral header shade: the shared one is slightly blue, which shows on grey.
+    """
+    spec = variation("pirate", "Pirate", GREY, "#e6e6e6", 0, 0.0)
+    spec["background"] = "background_wide_grey.webp"
+    spec["css"] += """
+
+.dark {
+  --hbc-backdrop:
+    linear-gradient(rgb(0 0 0 / 0.55) 40px, rgb(0 0 0 / 0) 160px),
+    var(--hbc-background-image) center top / 100% auto no-repeat, #000;
+}"""
+    return spec
+
+
 THEMES = [
     {
         "id": "homebrew-channel",
@@ -221,6 +238,7 @@ THEMES = [
     variation("gold", "Gold", GOLD, "#ffc233", 45, button_shade=0.05),
     variation("magenta", "Magenta", MAGENTA, "#e55cff", 300),
     variation("indigo", "Indigo", INDIGO, "#6d7dff", 235),
+    pirate(),
 ]
 
 
@@ -254,6 +272,8 @@ DESCRIPTIONS = {
     "purple": ("Purple water, bubbles and accents.", "homebrew-purple"),
     "magenta": ("Magenta water, bubbles and accents.", "homebrew-magenta"),
     "grey": ("Charcoal water, grey bubbles and white accents.", "homebrew-grey"),
+    "pirate": ("Charcoal water with skulls for bubbles, after The Pirate Channel, a "
+               "Homebrew Channel forwarder for the Wii.", "homebrew-pirate"),
 }
 
 

@@ -16,7 +16,8 @@ scripts/
   make-backgrounds.py    Makes the recolored WebP backgrounds and tinted bubbles.
                          Needs Pillow.
 assets/
-  source/                The original Homebrew Channel background and bubble art.
+  source/                The original Homebrew Channel background and bubble art,
+                         and the skull for the Pirate theme.
   generated/             The WebP backgrounds and tinted bubbles the themes embed.
   previews/              Screenshots of each theme for the README.
 ```
@@ -72,6 +73,9 @@ t3 theme set homebrew-channel
    python scripts/make-backgrounds.py
    python scripts/build-theme.py
    ```
+
+The Pirate theme is the grey variation with skulls for bubbles. `SKULL_OPACITY` in
+`scripts/make-backgrounds.py` sets how bright the skulls are.
 
 ## Performance
 

@@ -10,7 +10,7 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
                               |
                   scripts/build-theme.py
                               |
-                   themes/<theme-id>.json   (13 themes, committed)
+                   themes/<theme-id>.json   (14 themes, committed)
                               |
      git tag vX.Y.Z  ->  .github/workflows/release.yml  ->  GitHub release
 ```
@@ -54,7 +54,9 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
   `@import`, no `image-set()`.
 - **License.** The bubbles are translated from HBC's `bubbles.c` and the art
   comes from [fail0verflow/hbc](https://github.com/fail0verflow/hbc). Both are
-  GPL-2.0-or-later, so this project is too. Keep the credit comments at the top
+  GPL-2.0-or-later, so this project is too. The one exception is
+  `assets/source/pirate/skull.png`, from a fan-made forwarder whose author and
+  license are unknown; the README says so. Keep the credit comments at the top
   of the bubble CSS files. Do not add Nintendo assets.
 
 ## Things that are easy to get wrong
