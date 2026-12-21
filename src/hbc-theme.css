@@ -310,6 +310,23 @@ body *:has([data-workspace-area="conversation"]),
   color: #fff !important;
 }
 
+/* Switches: a black bar when off, the steel-blue bar when on. High-contrast
+   mode keeps the system colors. */
+@media (forced-colors: none) {
+  .dark [data-slot="switch"] {
+    background: var(--hbc-bar) !important;
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline) !important;
+  }
+
+  .dark [data-slot="switch"][aria-checked="true"] {
+    background: var(--hbc-bar-focus) !important;
+  }
+
+  .dark [data-slot="switch"][aria-checked="true"] > * {
+    background: #fff !important;
+  }
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
