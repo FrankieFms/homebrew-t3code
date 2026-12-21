@@ -278,8 +278,9 @@ body *:has([data-workspace-area="conversation"]),
 
 /* Text inputs. The stable selector is the bare field, so the visible frame is
    reached as the span around it. Corners match the buttons, and in dialogs
-   and Settings the field is a dark well cut into the panel. Search boxes with
-   an icon draw their frame elsewhere and keep T3 Code's look. */
+   and on Settings pages the field is a dark well cut into the panel. The
+   search in the Settings sidebar has no frame, so it gets no well. Search
+   boxes with an icon draw their frame elsewhere and keep T3 Code's look. */
 .dark [data-slot="input"] {
   caret-color: var(--hbc-accent);
 }
@@ -288,7 +289,8 @@ body *:has([data-workspace-area="conversation"]),
   border-radius: var(--hbc-bar-radius) !important;
 }
 
-.dark [data-slot="dialog-popup"] span:has(> [data-slot="input"]) {
+.dark [data-slot="dialog-popup"]:not(:has([data-settings-page-scroll])) span:has(> [data-slot="input"]),
+.dark [data-settings-page-scroll] span:has(> [data-slot="input"]) {
   background: linear-gradient(180deg, #000, var(--hbc-p2)) !important;
 }
 
