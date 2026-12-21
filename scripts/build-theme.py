@@ -144,8 +144,14 @@ def art_stops(hue: float, saturation: float = 1.0) -> str:
 
 
 def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
-              saturation: float = 1.0) -> dict:
-    """A dark-only color variation with its own background and tinted bubbles."""
+              saturation: float = 1.0, button_shade: float = 0.0) -> dict:
+    """A dark-only color variation with its own background and tinted bubbles.
+
+    button_shade is a black layer, from 0 to 1, over a hovered button's bar.
+    Green, teal, yellow and gold bars are bright enough to need one before
+    white text on the middle of the bar reaches 4.5:1.
+    """
+    shade = f"  --hbc-button-shade: rgb(0 0 0 / {button_shade});\n" if button_shade else ""
     return {
         "id": f"homebrew-channel-{id_}",
         "name": f"Homebrew Channel {name}",
@@ -153,7 +159,7 @@ def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
         "dark": palette,
         "background": f"background_wide_{id_}.webp",
         "bubbles": id_,
-        "css": f":root {{\n  --hbc-accent: {accent};\n}}\n\n"
+        "css": f":root {{\n  --hbc-accent: {accent};\n{shade}}}\n\n"
         + tinted_glass(hue, saturation)
         + "\n\n"
         + art_stops(hue, saturation),
@@ -206,13 +212,13 @@ THEMES = [
         + art_stops(356),
     },
     # Bubbles come pre-tinted from make-backgrounds.py (assets/generated/bubbles).
-    variation("yellow", "Yellow", YELLOW, "#d4e600", 64),
-    variation("green", "Green", GREEN, "#2ed82b", 120),
+    variation("yellow", "Yellow", YELLOW, "#d4e600", 64, button_shade=0.12),
+    variation("green", "Green", GREEN, "#2ed82b", 120, button_shade=0.18),
     variation("purple", "Purple", PURPLE, "#9b6dff", 260),
     variation("orange", "Orange", ORANGE, "#f4790f", 27),
     variation("grey", "Grey", GREY, "#e6e6e6", 0, 0.0),
-    variation("teal", "Teal", TEAL, "#2ee6c8", 172),
-    variation("gold", "Gold", GOLD, "#ffc233", 45),
+    variation("teal", "Teal", TEAL, "#2ee6c8", 172, button_shade=0.15),
+    variation("gold", "Gold", GOLD, "#ffc233", 45, button_shade=0.05),
     variation("magenta", "Magenta", MAGENTA, "#e55cff", 300),
     variation("indigo", "Indigo", INDIGO, "#6d7dff", 235),
 ]

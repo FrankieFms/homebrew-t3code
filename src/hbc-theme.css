@@ -208,13 +208,22 @@ body *:has([data-workspace-area="conversation"]),
   border-radius: var(--hbc-bar-radius) !important;
 }
 
-.dark [data-slot="button"]:not(:disabled):hover,
-.dark [data-slot="button"]:focus-visible {
+.dark [data-slot="button"]:is(:not(:disabled):hover, :focus-visible) {
   /* The plain HBC bar: labels sit mid-bar, where it is already dark enough.
      The darkened version made short buttons look murky. border-box stops
      the gradient tiling into the button's see-through 1px border, which drew
-     a second white shine line along the bottom. */
-  background: var(--hbc-bar-focus) border-box !important;
+     a second white shine line along the bottom.
+     The bar is blended with the button's own color: luminosity takes light
+     and dark from the bar and the hue from the button. A main button becomes
+     an accent bar and a red delete button a red bar, while see-through
+     buttons show the plain steel-blue. The shade on top is clear except in
+     the bright colors (see build-theme.py), where white text needs it. */
+  background-image:
+    linear-gradient(transparent 2px, var(--hbc-button-shade, transparent) 2px),
+    var(--hbc-bar-focus) !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+  background-blend-mode: normal, luminosity !important;
   border-color: transparent !important;
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline), var(--hbc-bar-shadow) !important;
   color: #fff !important;
