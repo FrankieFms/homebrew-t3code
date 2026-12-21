@@ -25,6 +25,7 @@
     ["Non-stable", "Compact chip", '[data-chat-composer-form] button[aria-label^="Compact "]', "A thread with the Compact chip shown"],
     ["Non-stable", "Frameless viewer title", '[data-slot="dialog-popup"] > h2', "An image from a chat opened full size"],
     ["Non-stable", "Text input frame", 'span > [data-slot="input"]', "Settings open on a page with a text field"],
+    ["Non-stable", "Select list frame", '[data-slot="select-popup"] > :has(> [data-slot="select-list"])', "A select box open, such as Settings, General, Thread notifications"],
     // On T3 Code's stable list: these should always be found in their state.
     ["Stable", "Sidebar", '[data-slot="sidebar-inner"]', "Sidebar open"],
     ["Stable", "Thread row", "[data-thread-item]", "Any thread in the sidebar"],
