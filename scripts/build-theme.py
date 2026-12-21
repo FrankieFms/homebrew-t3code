@@ -109,6 +109,22 @@ GOLD = {**tint(DARK, 45), **accent_roles("#ffc233", "#2a1d00", "#eaa91a", "#ffd8
 MAGENTA = {**tint(DARK, 300), **accent_roles("#e55cff", "#26052c", "#d045eb", "#f09bff")}
 INDIGO = {**tint(DARK, 235), **accent_roles("#6d7dff", "#0a0f33", "#5a6bf0", "#a3adff")}
 
+
+def darken(color: str, amount: float) -> str:
+    """Scale a color toward black: 0 is black, 1 leaves it as it is."""
+    return "#" + "".join(f"{round(int(color[i:i + 2], 16) * amount):02x}" for i in (1, 3, 5))
+
+
+# Midnight is the base palette with its large surfaces close to black. Borders,
+# selected rows and text keep their level, so they stand out as before.
+MIDNIGHT_SURFACES = {
+    "canvas", "chrome", "toolbar", "toolbarControl", "surface", "surfaceRaised",
+    "surfaceOverlay", "input", "secondary", "muted", "messageSurface",
+    "codeBackground", "sidebar", "sidebarControlSurface", "terminalBackground",
+}
+MIDNIGHT = {role: darken(color, 0.45) if role in MIDNIGHT_SURFACES else color
+            for role, color in DARK.items()}
+
 NAVY_BACKDROP ="linear-gradient(180deg, #13263a 0%, #0d1824 60%, #08111a 100%)"
 
 
@@ -239,6 +255,18 @@ THEMES = [
     variation("magenta", "Magenta", MAGENTA, "#e55cff", 300),
     variation("indigo", "Indigo", INDIGO, "#6d7dff", 235),
     pirate(),
+    {
+        # The original blue on near-black water. The accent, bubbles and focus
+        # bar are the main theme's; only the glass and dialog panel are darker.
+        "id": "homebrew-channel-midnight",
+        "name": "Homebrew Channel Midnight",
+        "appearance": "dark",
+        "dark": MIDNIGHT,
+        "background": "background_wide_midnight.webp",
+        "bubbles": "default",
+        "css": glass("5, 10, 15", "8, 15, 23", "#1c3347")
+        + "\n\n:root {\n  --hbc-p1: #0d1f28;\n  --hbc-p2: #050c0f;\n  --hbc-p3: #091419;\n}",
+    },
 ]
 
 
@@ -274,6 +302,8 @@ DESCRIPTIONS = {
     "grey": ("Charcoal water, grey bubbles and white accents.", "homebrew-grey"),
     "pirate": ("Charcoal water with skulls for bubbles, after The Pirate Channel, a "
                "Homebrew Channel forwarder for the Wii.", "homebrew-pirate"),
+    "midnight": ("Near-black water with the original blue bubbles and accents.",
+                 "homebrew-midnight"),
 }
 
 

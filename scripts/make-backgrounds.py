@@ -51,6 +51,8 @@ VARIATIONS = {
     "background_wide_gold.webp": {"hue": 45, "saturation": 1.0, "value": 0.75},
     "background_wide_magenta.webp": {"hue": 300, "saturation": 1.0, "value": 0.9},
     "background_wide_indigo.webp": {"hue": 235, "saturation": 1.0, "value": 1.0},
+    # Midnight is the original blue, dark enough to read as black.
+    "background_wide_midnight.webp": {"hue": 199, "saturation": 1.0, "value": 0.35},
 }
 SOURCE_HUE = 199
 

@@ -10,7 +10,7 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
                               |
                   scripts/build-theme.py
                               |
-                   themes/<theme-id>.json   (14 themes, committed)
+                   themes/<theme-id>.json   (15 themes, committed)
                               |
      git tag vX.Y.Z  ->  .github/workflows/release.yml  ->  GitHub release
 ```
