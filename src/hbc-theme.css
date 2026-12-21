@@ -266,6 +266,16 @@ body *:has([data-workspace-area="conversation"]),
   }
 }
 
+/* Tooltips and the cards that open on hover are small HBC panels, without
+   T3 Code's blur. */
+.dark [data-slot="tooltip-popup"] {
+  background: var(--hbc-panel) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 2px solid #000 !important;
+  border-radius: var(--hbc-bar-radius) !important;
+}
+
 /* ---------- Caret and text selection ---------- */
 
 .composer-tiptap {
