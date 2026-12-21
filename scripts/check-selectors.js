@@ -33,6 +33,7 @@
     ["Non-stable", "Confirmation Cancel", '[data-slot="alert-dialog-close"]', "A confirmation open"],
     ["Non-stable", "Button icon", '[data-slot="button"] svg.lucide', "Settings open (the Close button)"],
     ["Non-stable", "Delete button", '[data-slot="button"][class*="destructive"]', "A confirmation open"],
+    ["Non-stable", "Solid red button", '[data-slot="button"][class~="bg-destructive"]', "A confirmation open"],
     // On T3 Code's stable list: these should always be found in their state.
     ["Stable", "Sidebar", '[data-slot="sidebar-inner"]', "Sidebar open"],
     ["Stable", "Thread row", "[data-thread-item]", "Any thread in the sidebar"],

@@ -240,6 +240,14 @@ body *:has([data-workspace-area="conversation"]),
   color: #fff !important;
 }
 
+/* Red buttons, before hover: white text on the plain red is only 3.13:1, so
+   the red is darkened to 4.67:1. bg-destructive is T3 Code's class for a solid
+   red button and is not on its stable list; without it the red stays bright. */
+.dark [data-slot="button"][class~="bg-destructive"] {
+  background-color: color-mix(in srgb, var(--destructive) 80%, #000) !important;
+  border-color: transparent !important;
+}
+
 /* Delete buttons that are only outlined or text have no red of their own to
    blend, so they get it here. The class name is not on T3 Code's stable
    list; without this rule these buttons turn steel-blue like the others. */
