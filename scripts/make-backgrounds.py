@@ -41,18 +41,19 @@ VARIATIONS = {
     "background_wide_pink.webp": {"hue": 330, "saturation": 0.55, "value": 1.0},
     "background_wide_red.webp": {"hue": 356, "saturation": 1.0, "value": 0.8},
     # Yellow and green are bright hues, so they are darkened for readable text.
-    # Grey is greyscale, darkened to a charcoal like the black HBC banner.
     "background_wide_yellow.webp": {"hue": 66, "saturation": 1.0, "value": 0.85},
     "background_wide_green.webp": {"hue": 120, "saturation": 1.0, "value": 0.75},
     "background_wide_purple.webp": {"hue": 260, "saturation": 1.0, "value": 1.0},
     "background_wide_orange.webp": {"hue": 27, "saturation": 1.0, "value": 0.85},
-    "background_wide_grey.webp": {"hue": 199, "saturation": 0.0, "value": 0.45},
+    # Grey is darkened to charcoal, like the black HBC banner, in the theme's CSS
+    # and not here. WebP drops detail in dark images, so an image darkened first
+    # looks blocky. Pirate uses the same image, and Midnight does this with the
+    # main theme's. See dimmed_water() in build-theme.py.
+    "background_wide_grey.webp": {"hue": 199, "saturation": 0.0, "value": 1.0},
     "background_wide_teal.webp": {"hue": 172, "saturation": 1.0, "value": 0.85},
     "background_wide_gold.webp": {"hue": 45, "saturation": 1.0, "value": 0.75},
     "background_wide_magenta.webp": {"hue": 300, "saturation": 1.0, "value": 0.9},
     "background_wide_indigo.webp": {"hue": 235, "saturation": 1.0, "value": 1.0},
-    # Midnight is the original blue, dark enough to read as black.
-    "background_wide_midnight.webp": {"hue": 199, "saturation": 1.0, "value": 0.35},
 }
 SOURCE_HUE = 199
 
@@ -95,7 +96,7 @@ def tint_bubble(image: Image.Image, hue: float, saturation: float) -> Image.Imag
 
 
 # The Pirate theme swaps most bubbles for the skulls of The Pirate Channel, a
-# fan-made Homebrew Channel forwarder. It uses the grey water.
+# fan-made Homebrew Channel forwarder.
 SKULL_SOURCE = ASSETS / "source" / "pirate" / "skull.png"
 
 # The skull's lines are pure white, much brighter than a bubble. These are the

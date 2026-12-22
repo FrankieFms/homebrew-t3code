@@ -182,6 +182,29 @@ def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
     }
 
 
+def dimmed_water(shade: float, header: str = "5 20 35 / 0.62") -> str:
+    """The water under a black layer, from 0 to 1, for the darkest themes.
+
+    The image is embedded at full brightness and darkened here. Darkening it
+    before saving looks blocky, because WebP drops detail in dark images.
+    header is the shade behind the header, "r g b / opacity"; the default is
+    the one in src/hbc-theme.css.
+    """
+    color = header.split(" / ")[0]
+    return f""".dark {{
+  --hbc-backdrop:
+    linear-gradient(rgb({header}) 40px, rgb({color} / 0) 160px),
+    linear-gradient(rgb(0 0 0 / {shade}), rgb(0 0 0 / {shade})),
+    var(--hbc-background-image) center top / 100% auto no-repeat, #000;
+}}"""
+
+
+def grey() -> dict:
+    spec = variation("grey", "Grey", GREY, "#e6e6e6", 0, 0.0)
+    spec["css"] += "\n\n" + dimmed_water(0.55)
+    return spec
+
+
 def pirate() -> dict:
     """The Pirate Channel, a black Homebrew Channel forwarder with skulls for
     bubbles. It is the grey variation, water included, with its own bubbles and
@@ -189,13 +212,7 @@ def pirate() -> dict:
     """
     spec = variation("pirate", "Pirate", GREY, "#e6e6e6", 0, 0.0)
     spec["background"] = "background_wide_grey.webp"
-    spec["css"] += """
-
-.dark {
-  --hbc-backdrop:
-    linear-gradient(rgb(0 0 0 / 0.55) 40px, rgb(0 0 0 / 0) 160px),
-    var(--hbc-background-image) center top / 100% auto no-repeat, #000;
-}"""
+    spec["css"] += "\n\n" + dimmed_water(0.55, "0 0 0 / 0.55")
     return spec
 
 
@@ -249,7 +266,7 @@ THEMES = [
     variation("green", "Green", GREEN, "#2ed82b", 120, button_shade=0.18),
     variation("purple", "Purple", PURPLE, "#9b6dff", 260),
     variation("orange", "Orange", ORANGE, "#f4790f", 27),
-    variation("grey", "Grey", GREY, "#e6e6e6", 0, 0.0),
+    grey(),
     variation("teal", "Teal", TEAL, "#2ee6c8", 172, button_shade=0.15),
     variation("gold", "Gold", GOLD, "#ffc233", 45, button_shade=0.05),
     variation("magenta", "Magenta", MAGENTA, "#e55cff", 300),
@@ -262,10 +279,11 @@ THEMES = [
         "name": "Homebrew Channel Midnight",
         "appearance": "dark",
         "dark": MIDNIGHT,
-        "background": "background_wide_midnight.webp",
+        "background": "background_wide.webp",
         "bubbles": "default",
         "css": glass("5, 10, 15", "8, 15, 23", "#1c3347")
-        + "\n\n:root {\n  --hbc-p1: #0d1f28;\n  --hbc-p2: #050c0f;\n  --hbc-p3: #091419;\n}",
+        + "\n\n:root {\n  --hbc-p1: #0d1f28;\n  --hbc-p2: #050c0f;\n  --hbc-p3: #091419;\n}\n\n"
+        + dimmed_water(0.65),
     },
 ]
 
