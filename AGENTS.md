@@ -6,11 +6,11 @@ Channel (HBC) on the Wii. Read this before changing anything.
 ## How it fits together
 
 ```
-src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
+src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*
                               |
                   scripts/build-theme.py
                               |
-                   themes/<theme-id>.json   (13 themes, committed)
+                   themes/<theme-id>.json   (15 themes, committed)
                               |
      git tag vX.Y.Z  ->  .github/workflows/release.yml  ->  GitHub release
 ```
@@ -46,6 +46,8 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
   - no `backdrop-filter`,
   - animate only `transform`, `translate` or `opacity`,
   - keep bubble images as WebP at quality 90, the smallest size without banding.
+- **Keep the water as AVIF.** WebP shows blocks on its soft gradients. Darken it
+  with `dimmed_water()` in `build-theme.py`, not before saving.
 - **Stay under 50,000 characters of CSS per theme.** The build stops if a theme
   goes over. The embedded images take most of that budget. T3 Code allows
   100,000 since v0.1.11, but the build keeps the old limit so the themes still
@@ -54,7 +56,9 @@ src/*.css  +  themes/homebrew-channel-colors.json  +  assets/generated/*.webp
   `@import`, no `image-set()`.
 - **License.** The bubbles are translated from HBC's `bubbles.c` and the art
   comes from [fail0verflow/hbc](https://github.com/fail0verflow/hbc). Both are
-  GPL-2.0-or-later, so this project is too. Keep the credit comments at the top
+  GPL-2.0-or-later, so this project is too. The one exception is
+  `assets/source/pirate/skull.png`, from a fan-made forwarder whose author and
+  license are unknown; the README says so. Keep the credit comments at the top
   of the bubble CSS files. Do not add Nintendo assets.
 
 ## Things that are easy to get wrong

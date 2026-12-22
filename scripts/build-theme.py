@@ -15,7 +15,7 @@ What it does
 Inputs
     themes/homebrew-channel-colors.json   base palette, edited by hand
     src/*.css                             the CSS, with comments
-    assets/generated/                     WebP backgrounds and bubbles,
+    assets/generated/                     AVIF backgrounds and WebP bubbles,
                                           made by make-backgrounds.py
 
 Outputs
@@ -109,6 +109,22 @@ GOLD = {**tint(DARK, 45), **accent_roles("#ffc233", "#2a1d00", "#eaa91a", "#ffd8
 MAGENTA = {**tint(DARK, 300), **accent_roles("#e55cff", "#26052c", "#d045eb", "#f09bff")}
 INDIGO = {**tint(DARK, 235), **accent_roles("#6d7dff", "#0a0f33", "#5a6bf0", "#a3adff")}
 
+
+def darken(color: str, amount: float) -> str:
+    """Scale a color toward black: 0 is black, 1 leaves it as it is."""
+    return "#" + "".join(f"{round(int(color[i:i + 2], 16) * amount):02x}" for i in (1, 3, 5))
+
+
+# Midnight is the base palette with its large surfaces close to black. Borders,
+# selected rows and text keep their level, so they stand out as before.
+MIDNIGHT_SURFACES = {
+    "canvas", "chrome", "toolbar", "toolbarControl", "surface", "surfaceRaised",
+    "surfaceOverlay", "input", "secondary", "muted", "messageSurface",
+    "codeBackground", "sidebar", "sidebarControlSurface", "terminalBackground",
+}
+MIDNIGHT = {role: darken(color, 0.45) if role in MIDNIGHT_SURFACES else color
+            for role, color in DARK.items()}
+
 NAVY_BACKDROP ="linear-gradient(180deg, #13263a 0%, #0d1824 60%, #08111a 100%)"
 
 
@@ -157,7 +173,7 @@ def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
         "name": f"Homebrew Channel {name}",
         "appearance": "dark",
         "dark": palette,
-        "background": f"background_wide_{id_}.webp",
+        "background": f"background_wide_{id_}.avif",
         "bubbles": id_,
         "css": f":root {{\n  --hbc-accent: {accent};\n{shade}}}\n\n"
         + tinted_glass(hue, saturation)
@@ -166,13 +182,47 @@ def variation(id_: str, name: str, palette: dict, accent: str, hue: float,
     }
 
 
+def dimmed_water(shade: float, header: str = "5 20 35 / 0.62") -> str:
+    """The water under a black layer, from 0 to 1, for the darkest themes.
+
+    The image is embedded at full brightness and darkened here. Darkening it
+    before saving looks blocky, because compression drops detail in dark images.
+    header is the shade behind the header, "r g b / opacity"; the default is
+    the one in src/hbc-theme.css.
+    """
+    color = header.split(" / ")[0]
+    return f""".dark {{
+  --hbc-backdrop:
+    linear-gradient(rgb({header}) 40px, rgb({color} / 0) 160px),
+    linear-gradient(rgb(0 0 0 / {shade}), rgb(0 0 0 / {shade})),
+    var(--hbc-background-image) center top / 100% auto no-repeat, #000;
+}}"""
+
+
+def grey() -> dict:
+    spec = variation("grey", "Grey", GREY, "#e6e6e6", 0, 0.0)
+    spec["css"] += "\n\n" + dimmed_water(0.55)
+    return spec
+
+
+def pirate() -> dict:
+    """The Pirate Channel, a black Homebrew Channel forwarder with skulls for
+    bubbles. It is the grey variation, water included, with its own bubbles and
+    a neutral header shade: the shared one is slightly blue, which shows on grey.
+    """
+    spec = variation("pirate", "Pirate", GREY, "#e6e6e6", 0, 0.0)
+    spec["background"] = "background_wide_grey.avif"
+    spec["css"] += "\n\n" + dimmed_water(0.55, "0 0 0 / 0.55")
+    return spec
+
+
 THEMES = [
     {
         "id": "homebrew-channel",
         "name": "Homebrew Channel",
         "appearance": "dark",
         "dark": DARK,
-        "background": "background_wide.webp",
+        "background": "background_wide.avif",
         "bubbles": "default",
     },
     {
@@ -192,7 +242,7 @@ THEMES = [
         "name": "Homebrew Channel Pink",
         "appearance": "dark",
         "dark": PINK,
-        "background": "background_wide_pink.webp",
+        "background": "background_wide_pink.avif",
         "bubbles": "pink",
         "css": ":root {\n  --hbc-accent: #ff9ecf;\n}\n\n"
         + glass("36, 13, 26", "52, 19, 38", "#5a2442")
@@ -204,7 +254,7 @@ THEMES = [
         "name": "Homebrew Channel Red",
         "appearance": "dark",
         "dark": RED,
-        "background": "background_wide_red.webp",
+        "background": "background_wide_red.avif",
         "bubbles": "red",
         "css": ":root {\n  --hbc-accent: #ff4d5a;\n}\n\n"
         + glass("36, 10, 12", "50, 14, 18", "#5a2026")
@@ -216,11 +266,25 @@ THEMES = [
     variation("green", "Green", GREEN, "#2ed82b", 120, button_shade=0.18),
     variation("purple", "Purple", PURPLE, "#9b6dff", 260),
     variation("orange", "Orange", ORANGE, "#f4790f", 27),
-    variation("grey", "Grey", GREY, "#e6e6e6", 0, 0.0),
+    grey(),
     variation("teal", "Teal", TEAL, "#2ee6c8", 172, button_shade=0.15),
     variation("gold", "Gold", GOLD, "#ffc233", 45, button_shade=0.05),
     variation("magenta", "Magenta", MAGENTA, "#e55cff", 300),
     variation("indigo", "Indigo", INDIGO, "#6d7dff", 235),
+    pirate(),
+    {
+        # The original blue on near-black water. The accent, bubbles and focus
+        # bar are the main theme's; only the glass and dialog panel are darker.
+        "id": "homebrew-channel-midnight",
+        "name": "Homebrew Channel Midnight",
+        "appearance": "dark",
+        "dark": MIDNIGHT,
+        "background": "background_wide.avif",
+        "bubbles": "default",
+        "css": glass("5, 10, 15", "8, 15, 23", "#1c3347")
+        + "\n\n:root {\n  --hbc-p1: #0d1f28;\n  --hbc-p2: #050c0f;\n  --hbc-p3: #091419;\n}\n\n"
+        + dimmed_water(0.65),
+    },
 ]
 
 
@@ -254,6 +318,10 @@ DESCRIPTIONS = {
     "purple": ("Purple water, bubbles and accents.", "homebrew-purple"),
     "magenta": ("Magenta water, bubbles and accents.", "homebrew-magenta"),
     "grey": ("Charcoal water, grey bubbles and white accents.", "homebrew-grey"),
+    "pirate": ("Charcoal water with skulls for bubbles, after The Pirate Channel, a "
+               "Homebrew Channel forwarder for the Wii.", "homebrew-pirate"),
+    "midnight": ("Near-black water with the original blue bubbles and accents.",
+                 "homebrew-midnight"),
 }
 
 
@@ -275,7 +343,7 @@ def metadata(theme_id: str) -> dict:
 def background_css(name: str) -> str:
     """Embed a background as a data: URL, since themes cannot load files."""
     data = base64.b64encode((BACKGROUNDS / name).read_bytes()).decode("ascii")
-    return f':root {{\n  --hbc-background-image: url("data:image/webp;base64,{data}");\n}}'
+    return f':root {{\n  --hbc-background-image: url("data:image/avif;base64,{data}");\n}}'
 
 
 def minify(css: str) -> str:

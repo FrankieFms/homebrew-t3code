@@ -2,25 +2,29 @@
 
 What it does
     - Recolors the Homebrew Channel water (assets/source/background_wide.png)
-      for each entry in VARIATIONS and saves it as WebP in assets/generated/.
+      for each entry in VARIATIONS and saves it as AVIF in assets/generated/.
     - Tints the three bubble images (assets/source/bubbles/bubble1..3.png)
       for each entry in BUBBLE_TINTS and saves them as
       assets/generated/bubbles/<theme>-<n>.webp.
+    - Makes the Pirate theme's skull bubbles from assets/source/pirate/skull.png.
     The source art comes from The Homebrew Channel (fail0verflow/hbc,
-    GPL-2.0-or-later). Never edit assets/source/; change the settings here.
+    GPL-2.0-or-later), except the skull, which comes from The Pirate Channel,
+    a fan-made forwarder. Never edit assets/source/; change the settings here.
 
 When to run it
     Only when the source art, VARIATIONS or BUBBLE_TINTS change. Its output
     is committed, so a normal theme build does not need it. Run
     build-theme.py afterwards so the themes pick up the new images.
 
-    pip install pillow
+    pip install "pillow>=11.3"   (the first version that writes AVIF)
     python scripts/make-backgrounds.py
 
 Quality settings
-    Backgrounds use QUALITY (85). Bubbles use BUBBLE_QUALITY (90): lower
-    values band around the bubble edges. Keep bubbles as WebP, not PNG,
-    for the performance reason given above BUBBLE_TINTS.
+    Backgrounds are AVIF at QUALITY (85). WebP showed its 4-pixel blocks on the
+    water's soft gradients at every quality that fits in a theme. Bubbles are
+    WebP at BUBBLE_QUALITY (90): lower values band around the bubble edges.
+    Keep bubbles as WebP, not PNG, for the performance reason given above
+    BUBBLE_TINTS.
 """
 
 from pathlib import Path
@@ -35,20 +39,23 @@ QUALITY = 85
 # The source water is hue 199 degrees. Each variation shifts the hue and can
 # scale saturation and brightness.
 VARIATIONS = {
-    "background_wide.webp": {"hue": 199, "saturation": 1.0, "value": 1.0},
-    "background_wide_pink.webp": {"hue": 330, "saturation": 0.55, "value": 1.0},
-    "background_wide_red.webp": {"hue": 356, "saturation": 1.0, "value": 0.8},
+    "background_wide.avif": {"hue": 199, "saturation": 1.0, "value": 1.0},
+    "background_wide_pink.avif": {"hue": 330, "saturation": 0.55, "value": 1.0},
+    "background_wide_red.avif": {"hue": 356, "saturation": 1.0, "value": 0.8},
     # Yellow and green are bright hues, so they are darkened for readable text.
-    # Grey is greyscale, darkened to a charcoal like the black HBC banner.
-    "background_wide_yellow.webp": {"hue": 66, "saturation": 1.0, "value": 0.85},
-    "background_wide_green.webp": {"hue": 120, "saturation": 1.0, "value": 0.75},
-    "background_wide_purple.webp": {"hue": 260, "saturation": 1.0, "value": 1.0},
-    "background_wide_orange.webp": {"hue": 27, "saturation": 1.0, "value": 0.85},
-    "background_wide_grey.webp": {"hue": 199, "saturation": 0.0, "value": 0.45},
-    "background_wide_teal.webp": {"hue": 172, "saturation": 1.0, "value": 0.85},
-    "background_wide_gold.webp": {"hue": 45, "saturation": 1.0, "value": 0.75},
-    "background_wide_magenta.webp": {"hue": 300, "saturation": 1.0, "value": 0.9},
-    "background_wide_indigo.webp": {"hue": 235, "saturation": 1.0, "value": 1.0},
+    "background_wide_yellow.avif": {"hue": 66, "saturation": 1.0, "value": 0.85},
+    "background_wide_green.avif": {"hue": 120, "saturation": 1.0, "value": 0.75},
+    "background_wide_purple.avif": {"hue": 260, "saturation": 1.0, "value": 1.0},
+    "background_wide_orange.avif": {"hue": 27, "saturation": 1.0, "value": 0.85},
+    # Grey is darkened to charcoal, like the black HBC banner, in the theme's CSS
+    # and not here. Compression drops detail in dark images, so one darkened first
+    # looks blocky. Pirate uses the same image, and Midnight does this with the
+    # main theme's. See dimmed_water() in build-theme.py.
+    "background_wide_grey.avif": {"hue": 199, "saturation": 0.0, "value": 1.0},
+    "background_wide_teal.avif": {"hue": 172, "saturation": 1.0, "value": 0.85},
+    "background_wide_gold.avif": {"hue": 45, "saturation": 1.0, "value": 0.75},
+    "background_wide_magenta.avif": {"hue": 300, "saturation": 1.0, "value": 0.9},
+    "background_wide_indigo.avif": {"hue": 235, "saturation": 1.0, "value": 1.0},
 }
 SOURCE_HUE = 199
 
@@ -90,11 +97,31 @@ def tint_bubble(image: Image.Image, hue: float, saturation: float) -> Image.Imag
     return tinted
 
 
+# The Pirate theme swaps most bubbles for the skulls of The Pirate Channel, a
+# fan-made Homebrew Channel forwarder.
+SKULL_SOURCE = ASSETS / "source" / "pirate" / "skull.png"
+
+# The skull's lines are pure white, much brighter than a bubble. These are the
+# opacities of bubble 1 and bubble 2; bubble 3 is a plain grey bubble.
+SKULL_OPACITY = (0.34, 0.18)
+
+
+def pirate_bubbles() -> list[Image.Image]:
+    skull = Image.open(SKULL_SOURCE).convert("RGBA").getchannel("A")
+    bubbles = []
+    for opacity in SKULL_OPACITY:
+        bubble = Image.new("RGBA", skull.size, "white")
+        bubble.putalpha(skull.point(lambda a: round(a * opacity)))
+        bubbles.append(bubble)
+    plain = Image.open(BUBBLE_SOURCE / "bubble2.png").convert("RGBA")
+    return [*bubbles, tint_bubble(plain, *BUBBLE_TINTS["grey"])]
+
+
 def main() -> None:
     source = Image.open(SOURCE).convert("RGB")
     for name, settings in VARIATIONS.items():
         output = OUTPUT_DIR / name
-        recolor(source, **settings).save(output, "WEBP", quality=QUALITY, method=6)
+        recolor(source, **settings).save(output, "AVIF", quality=QUALITY, subsampling="4:4:4", speed=0)
         print(f"Wrote {output.name}: {output.stat().st_size} bytes.")
     BUBBLE_OUTPUT.mkdir(exist_ok=True)
     for theme, tint in BUBBLE_TINTS.items():
@@ -104,6 +131,9 @@ def main() -> None:
             output = BUBBLE_OUTPUT / f"{theme}-{n}.webp"
             bubble.save(output, "WEBP", quality=BUBBLE_QUALITY, method=6)
         print(f"Wrote bubbles/{theme}-1..3.webp.")
+    for n, bubble in enumerate(pirate_bubbles(), 1):
+        bubble.save(BUBBLE_OUTPUT / f"pirate-{n}.webp", "WEBP", quality=BUBBLE_QUALITY, method=6)
+    print("Wrote bubbles/pirate-1..3.webp.")
 
 
 if __name__ == "__main__":

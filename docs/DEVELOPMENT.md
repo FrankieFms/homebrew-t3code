@@ -13,11 +13,12 @@ src/
 scripts/
   build-theme.py         Holds the palettes and the list of themes. Merges them with
                          the CSS, backgrounds and bubbles into themes/.
-  make-backgrounds.py    Makes the recolored WebP backgrounds and tinted bubbles.
-                         Needs Pillow.
+  make-backgrounds.py    Makes the recolored AVIF backgrounds and tinted bubbles.
+                         Needs Pillow 11.3 or newer.
 assets/
-  source/                The original Homebrew Channel background and bubble art.
-  generated/             The WebP backgrounds and tinted bubbles the themes embed.
+  source/                The original Homebrew Channel background and bubble art,
+                         and the skull for the Pirate theme.
+  generated/             The AVIF backgrounds and tinted WebP bubbles the themes embed.
   previews/              Screenshots of each theme for the README.
 ```
 
@@ -68,10 +69,13 @@ t3 theme set homebrew-channel
 3. Run both scripts:
 
    ```sh
-   pip install pillow
+   pip install "pillow>=11.3"
    python scripts/make-backgrounds.py
    python scripts/build-theme.py
    ```
+
+The Pirate theme is the grey variation with skulls for bubbles. `SKULL_OPACITY` in
+`scripts/make-backgrounds.py` sets how bright the skulls are.
 
 ## Performance
 
