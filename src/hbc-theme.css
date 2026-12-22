@@ -289,6 +289,15 @@ body *:has([data-workspace-area="conversation"]),
   border-radius: var(--hbc-panel-radius) !important;
 }
 
+/* T3 Code sizes menus for a 1px border, so a 3px one pushed a full-height menu
+   past the edge of the window. Most of the frame is drawn as a shadow outside
+   the menu instead. */
+.dark [data-slot="menu-popup"] {
+  border-width: 1px !important;
+  border-radius: calc(var(--hbc-panel-radius) - 2px) !important;
+  box-shadow: 0 0 0 2px #000, 0 8px 24px rgb(0 0 0 / 0.5) !important;
+}
+
 /* ---------- Dialogs and controls ---------- */
 
 /* Dialogs, including the window Settings opens in, are the same HBC panel as
@@ -395,14 +404,16 @@ body *:has([data-workspace-area="conversation"]),
 }
 
 /* The list a select box opens is the same HBC panel as a menu. Its frame is
-   the element around the list. select-popup and select-list are not on T3
-   Code's stable list; if they change, the list goes back to T3 Code's look. */
+   the element around the list, drawn mostly as a shadow for the same reason as
+   on menus. select-popup and select-list are not on T3 Code's stable list; if
+   they change, the list goes back to T3 Code's look. */
 .dark [data-slot="select-popup"] > :has(> [data-slot="select-list"]) {
   background: var(--hbc-panel) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  border: 3px solid #000 !important;
-  border-radius: var(--hbc-panel-radius) !important;
+  border: 1px solid #000 !important;
+  border-radius: calc(var(--hbc-panel-radius) - 2px) !important;
+  box-shadow: 0 0 0 2px #000, 0 8px 24px rgb(0 0 0 / 0.5) !important;
 }
 
 /* Switches: a black bar when off, the steel-blue bar when on. High-contrast
