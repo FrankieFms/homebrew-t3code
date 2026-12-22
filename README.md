@@ -91,7 +91,7 @@ The bubble animation is a CSS translation of `bubbles.c`, and the background and
 images come from The Homebrew Channel's source code at
 [fail0verflow/hbc](https://github.com/fail0verflow/hbc). Both are released under the GNU
 General Public License, version 2 or later. They have been changed for this theme: the
-images are recolored and converted to WebP, and the animation is adapted to run as CSS.
+images are recolored and converted to AVIF and WebP, and the animation is adapted to run as CSS.
 
 The Pirate theme is based on The Pirate Channel, a fan-made forwarder for The Homebrew
 Channel. The skull image comes from that forwarder, whose author we could not identify. If
