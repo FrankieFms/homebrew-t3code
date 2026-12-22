@@ -20,7 +20,7 @@ When to run it
     python scripts/make-backgrounds.py
 
 Quality settings
-    Backgrounds use QUALITY (85). Bubbles use BUBBLE_QUALITY (90): lower
+    Backgrounds use QUALITY (90): 85 blurred the ripples and light rays. Bubbles use BUBBLE_QUALITY (90): lower
     values band around the bubble edges. Keep bubbles as WebP, not PNG,
     for the performance reason given above BUBBLE_TINTS.
 """
@@ -32,7 +32,7 @@ from PIL import Image
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 SOURCE = ASSETS / "source" / "background_wide.png"
 OUTPUT_DIR = ASSETS / "generated"
-QUALITY = 85
+QUALITY = 90
 
 # The source water is hue 199 degrees. Each variation shifts the hue and can
 # scale saturation and brightness.
