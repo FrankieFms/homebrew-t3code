@@ -377,29 +377,32 @@ body *:has([data-workspace-area="conversation"]),
    are menu-trigger, which is not on the stable list, told apart from other
    menu buttons by their down arrow. If either changes they go back to
    T3 Code's look. The thread details card is left out: its rows are plain, and
-   a bar on the arrow beside "Open in File Explorer" stood out on its own. */
-.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not([data-thread-details-card] *) {
+   a bar on the arrow beside "Open in File Explorer" stood out on its own.
+   Text links that open a menu, such as All providers on the Usage page, are
+   left out too: they have no padding, so a bar hugs the text. They are told
+   apart by their hover:underline class, which is not on the stable list. */
+.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not([data-thread-details-card] *, [class~="hover:underline"]) {
   border-radius: var(--hbc-bar-radius) !important;
 }
 
 /* Only in Settings, dialogs and popovers: elsewhere, such as under the chat
    box, select boxes are plain text and a bar would be too loud. A box with an
    invalid value keeps T3 Code's red edge. */
-.dark :is([data-settings-page-scroll], [data-slot="dialog-popup"], [data-slot="popover-popup"]) :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not([aria-invalid="true"], [data-thread-details-card] *) {
+.dark :is([data-settings-page-scroll], [data-slot="dialog-popup"], [data-slot="popover-popup"]) :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not([aria-invalid="true"], [data-thread-details-card] *, [class~="hover:underline"]) {
   background: var(--hbc-bar) border-box !important;
   border-color: transparent !important;
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline) !important;
 }
 
-.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *):is(:hover, :focus-visible, [aria-expanded="true"]) {
+.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *, [class~="hover:underline"]):is(:hover, :focus-visible, [aria-expanded="true"]) {
   background: var(--hbc-bar-focus-text) border-box !important;
   border-color: transparent !important;
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 0 0 1px var(--hbc-bar-outline), var(--hbc-bar-shadow) !important;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
 
-.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *):is(:hover, :focus-visible, [aria-expanded="true"]),
-.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *):is(:hover, :focus-visible, [aria-expanded="true"]) :is(span, svg.lucide) {
+.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *, [class~="hover:underline"]):is(:hover, :focus-visible, [aria-expanded="true"]),
+.dark :is([data-slot="select-trigger"], [data-slot="menu-trigger"]:has(> .lucide-chevron-down)):not(:disabled, [data-thread-details-card] *, [class~="hover:underline"]):is(:hover, :focus-visible, [aria-expanded="true"]) :is(span, svg.lucide) {
   color: #fff !important;
 }
 
